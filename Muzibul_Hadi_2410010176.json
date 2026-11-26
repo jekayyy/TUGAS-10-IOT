@@ -1,0 +1,384 @@
+[
+    {
+        "id": "ffa6b8f0c7a96bde",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "010fd9bd926c17ed",
+        "type": "ui-gauge",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "Suhu (°C)",
+        "group": "280b4a2a9614d2dd",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "gauge",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "200",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 380,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "510a95e2f47d081b",
+        "type": "mqtt in",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "",
+        "topic": "iot/2410010176/sensor/suhu",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9928acf2f542579c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 160,
+        "wires": [
+            [
+                "010fd9bd926c17ed"
+            ]
+        ]
+    },
+    {
+        "id": "55146c412befccb5",
+        "type": "ui-switch",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "Relay (GPIO 26)",
+        "label": "switch",
+        "group": "280b4a2a9614d2dd",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "a93aa2f721d3552e",
+                "3b11bc1bf107ec4a"
+            ]
+        ]
+    },
+    {
+        "id": "a93aa2f721d3552e",
+        "type": "mqtt out",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "",
+        "topic": "iot/2410010176/aktuator/relay",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9928acf2f542579c",
+        "x": 590,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "ad4b7a86453eb171",
+        "type": "ui-slider",
+        "z": "ffa6b8f0c7a96bde",
+        "group": "280b4a2a9614d2dd",
+        "name": "PWM LED (GPIO 2)",
+        "label": "slider",
+        "tooltip": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 480,
+        "y": 320,
+        "wires": [
+            [
+                "1643045f78401033",
+                "965ef7848a68b14c"
+            ]
+        ]
+    },
+    {
+        "id": "1643045f78401033",
+        "type": "mqtt out",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "",
+        "topic": "iot/2410010291/aktuator/pwm",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9928acf2f542579c",
+        "x": 570,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "d4b6f7997f986729",
+        "type": "inject",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "150",
+        "payloadType": "num",
+        "x": 210,
+        "y": 200,
+        "wires": [
+            [
+                "010fd9bd926c17ed"
+            ]
+        ]
+    },
+    {
+        "id": "3b11bc1bf107ec4a",
+        "type": "debug",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "965ef7848a68b14c",
+        "type": "debug",
+        "z": "ffa6b8f0c7a96bde",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 200,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "280b4a2a9614d2dd",
+        "type": "ui-group",
+        "name": "Monitoring",
+        "page": "a1949c858ed52e68",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "9928acf2f542579c",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "a1949c858ed52e68",
+        "type": "ui-page",
+        "name": " Kontrol",
+        "ui": "347bef24cb5e62b1",
+        "path": "/page5",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "4ac21ea48acfe84f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "347bef24cb5e62b1",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "4ac21ea48acfe84f",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ba116d880c7bb03f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
